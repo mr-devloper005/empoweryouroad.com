@@ -98,8 +98,12 @@ jobs:
             git fetch origin main
             git checkout main
             git reset --hard origin/main
-            if [ -n "${GHCR_USERNAME:-}" ] && [ -n "${GHCR_TOKEN:-}" ]; then
-              printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin
+            if [ -n "${GHCR_USERNAME:-}" ] && [ -n "${GHCR_TOKEN:-}" ] \
+               && printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USERNAME" --password-stdin; then
+              echo "GHCR login ok."
+            else
+              echo "GHCR login unavailable; clearing stale credentials and pulling anonymously."
+              docker logout ghcr.io >/dev/null 2>&1 || true
             fi
             docker compose -f docker-compose.vps.yml pull
             docker compose -f docker-compose.vps.yml up -d --no-build --remove-orphans
