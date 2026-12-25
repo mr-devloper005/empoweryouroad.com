@@ -56,7 +56,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild className="rounded-full bg-[#9929ea] px-6 text-white hover:bg-[#8719d6]">
-                <Link href="/articles">Read the latest</Link>
+                <Link href="/article">Read the latest</Link>
               </Button>
               <Button
                 asChild

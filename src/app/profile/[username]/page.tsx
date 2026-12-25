@@ -150,7 +150,7 @@ export default async function ProfileDetailPage({ params }: { params: Promise<{ 
           <section className="mt-12">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold text-foreground">Suggested articles</h2>
-              <Link href="/articles" className="text-sm font-medium text-primary hover:underline">
+              <Link href="/article" className="text-sm font-medium text-primary hover:underline">
                 View all
               </Link>
             </div>

@@ -1,3 +1,4 @@
+import { LatestArticlesSection } from '@/components/seo/crawl-links'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
@@ -393,7 +394,7 @@ function EditorialHome({
                 Fresh on the page
               </h2>
               <Link
-                href="/articles"
+                href="/article"
                 className="whitespace-nowrap text-sm font-semibold text-[#9929ea] transition hover:underline"
               >
                 All articles
@@ -403,7 +404,7 @@ function EditorialHome({
               {side.map((post) => (
                 <Link
                   key={post.id}
-                  href={`/articles/${post.slug}`}
+                  href={`/article/${post.slug}`}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-[#e4d4f2] bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-[#cc66da]/50 hover:shadow-md"
                 >
                   <h3
@@ -444,7 +445,7 @@ function EditorialHome({
                   {lead.summary || 'A deeper feature with room for a proper narrative, tuned for the Empower You Road read.'}
                 </p>
                 <Link
-                  href={`/articles/${lead.slug}`}
+                  href={`/article/${lead.slug}`}
                   className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#faeb92] px-5 py-2.5 text-sm font-bold text-[#1a0a0c] transition hover:brightness-95"
                 >
                   Open article
@@ -663,6 +664,7 @@ export default async function HomePage() {
       {productKind === 'curation' ? (
         <CurationHome primaryTask={primaryTask} bookmarkPosts={bookmarkPosts} profilePosts={profilePosts} articlePosts={articlePosts} />
       ) : null}
+      <LatestArticlesSection />
       <Footer />
     </div>
   )

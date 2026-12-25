@@ -14,7 +14,7 @@ export const siteContent = {
       'empoweryouroad.com is where long-form writing meets a brighter interface—essays, explainers, and field notes for humans who like color, craft, and clarity in every paragraph.',
     primaryCta: {
       label: 'Start reading',
-      href: '/articles',
+      href: '/article',
     },
     secondaryCta: {
       label: '',
@@ -59,7 +59,7 @@ export const siteContent = {
     ],
     primaryLink: {
       label: 'Read articles',
-      href: '/articles',
+      href: '/article',
     },
     secondaryLink: {
       label: 'View images',
@@ -126,7 +126,7 @@ export const taskIntroCopy: Record<
       'Use categories and search to move between services while article reading remains the emotional center of the brand.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Images', href: '/images' },
       { label: 'Classifieds', href: '/classifieds' },
     ],
@@ -150,7 +150,7 @@ export const taskIntroCopy: Record<
     ],
     links: [
       { label: 'Listings', href: '/listings' },
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Profiles', href: '/profile' },
     ],
   },
@@ -160,7 +160,7 @@ export const taskIntroCopy: Record<
       'The image lane is tuned for a gallery mindset: more contrast, darker shells on list pages, and a hero that pairs naturally with the article home.',
     ],
     links: [
-      { label: 'Read articles', href: '/articles' },
+      { label: 'Read articles', href: '/article' },
       { label: 'Open search', href: '/search' },
       { label: 'About the site', href: '/about' },
     ],
@@ -171,7 +171,7 @@ export const taskIntroCopy: Record<
       'Profiles are trust anchors. When this task is on, the layout leans on neutral surfaces so people and projects read clearly against the more expressive article shell.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Listings', href: '/listings' },
     ],
   },
@@ -181,7 +181,7 @@ export const taskIntroCopy: Record<
       'Curation is treated as a research shelf: calmer type, more compact metadata, and links that read like references rather than ads.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Search', href: '/search' },
     ],
   },
@@ -191,7 +191,7 @@ export const taskIntroCopy: Record<
       'Files sit in a more utilitarian layout so visitors can find titles, open previews, and download without the editorial frills meant for long reads.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Listings', href: '/listings' },
     ],
   },
@@ -201,7 +201,7 @@ export const taskIntroCopy: Record<
       'When social-style posts are enabled, they work as light signals that can send readers to deeper articles and resources without replacing them.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Classifieds', href: '/classifieds' },
     ],
   },
@@ -211,7 +211,7 @@ export const taskIntroCopy: Record<
       'Comment threads follow the post they belong to and surface directly under articles when enabled—same connector behavior, clearer hierarchy on the page.',
     ],
     links: [
-      { label: 'Browse articles', href: '/articles' },
+      { label: 'Browse articles', href: '/article' },
       { label: 'Search', href: '/search' },
     ],
   },
@@ -221,7 +221,7 @@ export const taskIntroCopy: Record<
       'Organization pages provide a structured way to show teams, studios, and collaboratives alongside their stories and services.',
     ],
     links: [
-      { label: 'Articles', href: '/articles' },
+      { label: 'Articles', href: '/article' },
       { label: 'Listings', href: '/listings' },
     ],
   },
