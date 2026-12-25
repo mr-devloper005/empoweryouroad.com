@@ -44,7 +44,7 @@ export function ArticleCard({ article, featured = false }: { article: Article; f
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2 }}
     >
-      <Link href={`/articles/${article.slug}`}>
+      <Link href={`/article/${article.slug}`}>
         <Card className={cn(
           'group overflow-hidden border-border bg-card transition-all hover:border-muted-foreground/20'
         )}>

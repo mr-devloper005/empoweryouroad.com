@@ -1,3 +1,4 @@
+import { fetchRelatedArticles } from "@/lib/crawl-feed";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Globe, Phone, Tag, Mail } from "lucide-react";
@@ -167,7 +168,9 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
   const mapEmbedUrl = buildMapEmbedUrl(content.latitude, content.longitude, location);
   const isBookmark = task === "sbm" || task === "social";
   const hideSidebar = isClassified || isArticle || task === "image" || isBookmark;
-  const related = (await fetchTaskPosts(task, 6))
+  const related = task === "article"
+    ? await fetchRelatedArticles(post.slug, typeof content.category === "string" ? content.category : "", 6)
+    : (await fetchTaskPosts(task, 6))
     .filter((item) => item.slug !== post.slug)
     .filter((item) => {
       if (!content.category) return true;
@@ -175,7 +178,7 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
       return itemContent.category === content.category;
     })
     .slice(0, 3);
-  const articleUrl = `${SITE_CONFIG.baseUrl.replace(/\/$/, "")}${taskConfig?.route || "/articles"}/${post.slug}`;
+  const articleUrl = `${SITE_CONFIG.baseUrl.replace(/\/$/, "")}${taskConfig?.route || "/article"}/${post.slug}`;
   const articleImage = absoluteUrl(images[0]) || absoluteUrl(SITE_CONFIG.defaultOgImage);
   const articleSchema = isArticle
     ? {
@@ -260,7 +263,7 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
           postTags={postTags}
           leadImage={images[0] || null}
           articleHtml={articleHtml}
-          backHref={taskConfig?.route || "/articles"}
+          backHref={taskConfig?.route || "/article"}
           backLabel={taskConfig?.label || "Articles"}
         />
         <section className="mx-auto max-w-5xl border-t border-border/60 px-4 py-10 sm:px-6 lg:px-8">

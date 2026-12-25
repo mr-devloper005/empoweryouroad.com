@@ -33,7 +33,7 @@ export function FeaturedArticles() {
             </p>
           </div>
           <Button variant="outline" asChild>
-            <Link href="/articles">
+            <Link href="/article">
               View All
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
@@ -43,7 +43,7 @@ export function FeaturedArticles() {
         <div className="grid gap-6 lg:grid-cols-[1.3fr_0.7fr]">
           {hero && (
             <Link
-              href={`/articles/${hero.slug}`}
+              href={`/article/${hero.slug}`}
               className="group relative overflow-hidden rounded-3xl border border-border bg-card"
             >
               <div className="relative aspect-[16/9] overflow-hidden">
@@ -121,7 +121,7 @@ export function FeaturedArticles() {
             {[second, third].filter(Boolean).map((article) => (
               <Link
                 key={article!.id}
-                href={`/articles/${article!.slug}`}
+                href={`/article/${article!.slug}`}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card"
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
@@ -152,7 +152,7 @@ export function FeaturedArticles() {
           {rest.slice(0, 3).map((article) => (
             <Link
               key={article.id}
-              href={`/articles/${article.slug}`}
+              href={`/article/${article.slug}`}
               className={cn(
                 'group rounded-2xl border border-border bg-card p-4 transition-all hover:-translate-y-1',
                 'hover:border-muted-foreground/30'
