@@ -28,20 +28,46 @@ const publicUrl = (path: string) => {
   return `${API_BASE.replace(/\/$/, "")}/api/v1/public/${SITE_CODE}${path}`;
 };
 
-async function getJson<T>(path: string, revalidateSeconds: number): Promise<T | null> {
+/**
+ * Process-level cache in front of the master panel. Article pages run with
+ * `fetchCache = "force-no-store"`, which disables Next's fetch cache, so without this
+ * every page view sent 3 uncached requests to the master API. On 2026-12-26 that load,
+ * on a CPU-throttled box, helped keep master_panel_api in a hang/restart loop.
+ * Entries live for `ttlSeconds`; a stale entry is still served if a refresh fails, and
+ * concurrent callers share one in-flight request.
+ */
+const memo = new Map<string, { data: unknown; expires: number }>();
+const inflight = new Map<string, Promise<unknown>>();
+const MEMO_MAX = 500;
+
+async function getJson<T>(path: string, ttlSeconds: number): Promise<T | null> {
   const url = publicUrl(path);
   if (!url) return null;
-  try {
-    const response = await fetch(url, {
-      next: { revalidate: revalidateSeconds },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-    if (!response.ok) return null;
-    const json = (await response.json()) as { success?: boolean; data?: T };
-    return json?.success ? (json.data ?? null) : null;
-  } catch {
-    return null;
-  }
+  const hit = memo.get(url);
+  if (hit && hit.expires > Date.now()) return hit.data as T;
+  const pending = inflight.get(url);
+  if (pending) return (await pending) as T | null;
+
+  const request = (async () => {
+    try {
+      const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
+      if (!response.ok) return hit ? hit.data : null;
+      const json = (await response.json()) as { success?: boolean; data?: T };
+      const data = json?.success ? (json.data ?? null) : null;
+      if (data !== null) {
+        if (memo.size >= MEMO_MAX) memo.delete(memo.keys().next().value as string);
+        memo.set(url, { data, expires: Date.now() + ttlSeconds * 1000 });
+        return data;
+      }
+      return hit ? hit.data : null;
+    } catch {
+      return hit ? hit.data : null;
+    } finally {
+      inflight.delete(url);
+    }
+  })();
+  inflight.set(url, request);
+  return (await request) as T | null;
 }
 
 type FeedData = {
@@ -60,7 +86,7 @@ export async function fetchArticlePage(page: number, limit = ARCHIVE_PAGE_SIZE) 
     limit: String(limit),
     page: String(Math.max(1, Math.floor(page))),
   });
-  const data = await getJson<FeedData>(`/feed?${params}`, 120);
+  const data = await getJson<FeedData>(`/feed?${params}`, page <= 1 ? 120 : 1800);
   return {
     posts: cleanPosts(data?.posts),
     hasNextPage: Boolean(data?.pagination?.hasNextPage),
@@ -78,7 +104,7 @@ export type SitemapIndexData = {
   chunks: Array<{ task: string; page: number; count: number }>;
 };
 
-export async function fetchSitemapIndexData(revalidateSeconds = 600) {
+export async function fetchSitemapIndexData(revalidateSeconds = 1800) {
   return getJson<SitemapIndexData>("/sitemap-index", revalidateSeconds);
 }
 
@@ -137,7 +163,7 @@ export async function fetchRelatedArticles(currentSlug: string, category?: strin
   const cleanCategory = String(category || "").trim();
   if (cleanCategory) {
     const params = new URLSearchParams({ task: "article", view: "card", limit: String(half + 4), category: cleanCategory });
-    const data = await getJson<FeedData>(`/feed?${params}`, 300);
+    const data = await getJson<FeedData>(`/feed?${params}`, 900);
     take(
       cleanPosts(data?.posts).filter((post) => !postCategory(post) || postCategory(post) === cleanCategory),
       half
